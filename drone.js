@@ -1,5 +1,5 @@
 (() => {
-    const MESSAGES = ["Hey there! Welcome to my website", "You like it here?", "I fly around while you browse", "and lemme tell you something,", "This guy is a great developer"];
+    const MESSAGES = ["Hey there! Welcome to my website", "You like it here?", "I fly around while you browse", "and lemme tell you something,", "Este tipo es un gran desarrollador."];
     const SHOW_FIRST_AFTER_MS = 3000;   // first greeting delay
     const MESSAGE_VISIBLE_MS = 3000;    // how long a bubble stays
     const ACCENT = 0x00e5ff;            // glow color
