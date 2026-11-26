@@ -129,7 +129,7 @@ main {
     width: 100%;
     padding-left: 6rem;
     padding-bottom: 5rem;
-    padding-top: 5rem;
+    padding-top: 17rem;
 }
 
 .hero-inner {
@@ -235,6 +235,14 @@ main {
 /* ── Sections ── */
 section {
     padding: var(--section-gap) 0;
+}
+
+.schedule-status {
+    color: var(--text-secondary);
+    font-size: clamp(0.5rem, 1vw, 1rem);
+    padding-top: 6rem;
+    font-weight: 800;
+    margin-bottom: 4rem;
 }
 
 .section-title {
