@@ -129,7 +129,7 @@ main {
     width: 100%;
     padding-left: 6rem;
     padding-bottom: 5rem;
-    padding-top: 17rem;
+    padding-top: 7rem;
 }
 
 .hero-inner {
@@ -239,10 +239,12 @@ section {
 
 .schedule-status {
     color: var(--text-secondary);
-    font-size: clamp(0.5rem, 1vw, 1rem);
-    padding-top: 6rem;
+    font-size: clamp(0.875rem, 1.2vw, 1rem);
+    padding-top: 0.25rem;
     font-weight: 800;
     margin-bottom: 4rem;
+    align-items: center;
+    text-align: center;
 }
 
 .section-title {
@@ -626,6 +628,10 @@ section {
 
     .scroll-hint {
         display: none;
+    }
+
+    .schedule-status {
+        font-size: clamp(1rem, 4vw, 1.5rem);
     }
 
     .section-title::after {

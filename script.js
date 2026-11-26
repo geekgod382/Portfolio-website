@@ -70,25 +70,26 @@ if (scheduleStatus) {
         const hour = Number(timeParts.find(part => part.type === 'hour').value);
         const minute = Number(timeParts.find(part => part.type === 'minute').value);
         const time = hour * 60 + minute;
+        const formattedTime = `${hour}:${String(minute).padStart(2, '0')}`;
 
         if (time >= 23 * 60 || time < 7 * 60) {
-            scheduleStatus.textContent = 'I am sleeping right now';
+            scheduleStatus.textContent = `${formattedTime} IST : I am sleeping right now`;
         } else if (time >= 7 * 60 && time < 9 * 60) {
-            scheduleStatus.textContent = 'Busy with my morning routine right now';
+            scheduleStatus.textContent = `${formattedTime} IST : Busy with my morning routine right now`;
         } else if (time >= 9 * 60 && time < 12 * 60) {
-            scheduleStatus.textContent = 'I am working';
+            scheduleStatus.textContent = `${formattedTime} IST : I am working`;
         } else if (time >= 12 * 60 && time < 13 * 60) {
-            scheduleStatus.textContent = 'I am having my lunch';
+            scheduleStatus.textContent = `${formattedTime} IST : I am having my lunch`;
         } else if (time >= 13 * 60 && time < 14 * 60) {
-            scheduleStatus.textContent = "It's CODM time!";
+            scheduleStatus.textContent = `${formattedTime} IST : It's CODM time!`;
         } else if (time >= 14 * 60 && time < 17 * 60) {
-            scheduleStatus.textContent = 'I am working. DND';
+            scheduleStatus.textContent = `${formattedTime} IST : I am working. DND`;
         } else if (time >= 18 * 60 && time < 20 * 60) {
-            scheduleStatus.textContent = 'I am working';
+            scheduleStatus.textContent = `${formattedTime} IST : I am working`;
         } else if (time >= 20 * 60 && time < 21 * 60) {
-            scheduleStatus.textContent = "It's my dinner time";
+            scheduleStatus.textContent = `${formattedTime} IST : It's my dinner time`;
         } else {
-            scheduleStatus.textContent = `${hour}:${minute} IST : I am enjoying my free time`;
+            scheduleStatus.textContent = `${formattedTime} IST : I am enjoying my free time`;
         }
     }
 
