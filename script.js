@@ -73,19 +73,19 @@ if (scheduleStatus) {
         const formattedTime = `${hour}:${String(minute).padStart(2, '0')}`;
 
         if (time >= 23 * 60 || time < 7 * 60) {
-            scheduleStatus.textContent = `${formattedTime} IST : I am sleeping right now`;
+            scheduleStatus.textContent = `${formattedTime} IST : I am sleeping at this moment. DND`;
         } else if (time >= 7 * 60 && time < 9 * 60) {
-            scheduleStatus.textContent = `${formattedTime} IST : Busy with my morning routine right now`;
+            scheduleStatus.textContent = `${formattedTime} IST : Busy with my morning routine`;
         } else if (time >= 9 * 60 && time < 12 * 60) {
-            scheduleStatus.textContent = `${formattedTime} IST : I am working`;
+            scheduleStatus.textContent = `${formattedTime} IST : I am working right now`;
         } else if (time >= 12 * 60 && time < 13 * 60) {
-            scheduleStatus.textContent = `${formattedTime} IST : I am having my lunch`;
+            scheduleStatus.textContent = `${formattedTime} IST : Having my lunch`;
         } else if (time >= 13 * 60 && time < 14 * 60) {
             scheduleStatus.textContent = `${formattedTime} IST : It's CODM time!`;
         } else if (time >= 14 * 60 && time < 17 * 60) {
-            scheduleStatus.textContent = `${formattedTime} IST : I am working. DND`;
+            scheduleStatus.textContent = `${formattedTime} IST : I am busy with work`;
         } else if (time >= 18 * 60 && time < 20 * 60) {
-            scheduleStatus.textContent = `${formattedTime} IST : I am working`;
+            scheduleStatus.textContent = `${formattedTime} IST : On my technical expeditions!`;
         } else if (time >= 20 * 60 && time < 21 * 60) {
             scheduleStatus.textContent = `${formattedTime} IST : It's my dinner time`;
         } else {
