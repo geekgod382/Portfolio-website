@@ -128,6 +128,8 @@
     let hoverTimer = 0;
     let msgIndex = 0;
     let bubbleTimeout = null;
+    let initialMessageShown = false;
+    let nextMessageAllowedAt = 0;
     
     function pickTarget() {
         const b = bounds();
@@ -140,6 +142,7 @@
         hoverTimer = Math.max(hoverTimer, MESSAGE_VISIBLE_MS / 1000 + 0.3);
         clearTimeout(bubbleTimeout);
         bubbleTimeout = setTimeout(() => { bubble.style.opacity = 0; }, MESSAGE_VISIBLE_MS);
+        nextMessageAllowedAt = performance.now() + MESSAGE_VISIBLE_MS;
     }
     
     function sayNextMessage() {
@@ -152,7 +155,12 @@
     // fly in from the left edge
     pos.set(-bounds().hw - 3, 0, 0);
     pickTarget();
-    setTimeout(() => { hovering = true; hoverTimer = 3; sayNextMessage(); }, SHOW_FIRST_AFTER_MS);
+    setTimeout(() => {
+        initialMessageShown = true;
+        hovering = true;
+        hoverTimer = 3;
+        sayNextMessage();
+    }, SHOW_FIRST_AFTER_MS);
     
     // ---- Loop ----
     const clock = new THREE.Clock();
@@ -173,7 +181,9 @@
         if (pos.distanceTo(target) < 0.35 && vel.length() < 0.8) {
             hovering = true;
             hoverTimer = 1.2 + Math.random() * 2;
-            sayNextMessage();
+            if (initialMessageShown && performance.now() >= nextMessageAllowedAt) {
+                sayNextMessage();
+            }
         }
         } else {
         vel.multiplyScalar(Math.max(0, 1 - 3 * dt)); // settle
